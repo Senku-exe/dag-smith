@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dag-smith"
+version = "0.1.0"
+description = "Deterministic task DAG planner with Kahn cycle detection, Critical Path Method (CPM), wave scheduling, and Mermaid export."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Subrat Sahu", email = "subratsahu195@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+dag-smith = "dag_smith.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

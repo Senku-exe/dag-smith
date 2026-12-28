@@ -1,0 +1,21 @@
+name: "dag-smith"
+description: "Deterministic task DAG planner with Kahn cycle detection, Critical Path Method (CPM), wave scheduling, and Mermaid export."
+author: "Senku.exe"
+
+inputs:
+  args:
+    description: "CLI arguments passed to dag-smith"
+    required: false
+    default: "--help"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install and run dag-smith
+      shell: bash
+      env:
+        TOOL_ARGS: ${{ inputs.args }}
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        # shellcheck disable=SC2086
+        dag-smith $TOOL_ARGS
